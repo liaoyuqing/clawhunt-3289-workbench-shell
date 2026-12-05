@@ -33,7 +33,7 @@ pnpm e2e              # playwright 生成 docs/screenshots/*.png 与 docs/checks
 
 `pnpm e2e` 需要本机 Chromium：`pnpm exec playwright install chromium`（仅首次，需要网络；
 Playwright 1.65.1 对应 chromium-1255）。AC3 的两组断言读构建产物，所以先 `pnpm build` 再 `pnpm test`；
-仓库已提交 `dist/`，直接 `pnpm test` 也能通过。其余用例全部离线、无需网络。
+`dist/` 不提交，未构建时这 5 个用例自动跳过（`describe.skipIf`），其余 33 个用例离线可跑、无需网络。
 
 ## 目录结构
 
