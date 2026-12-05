@@ -1,0 +1,44 @@
+{
+  "command": "pnpm build && node scripts/check-chunks.mjs",
+  "entry": {
+    "source": "index.html",
+    "chunk": "assets/index-Dq_1ZIxw.js",
+    "bytes": 387669
+  },
+  "pages": [
+    {
+      "route": "/dashboard",
+      "source": "src/pages/dashboard/index.tsx",
+      "chunk": "assets/dashboard-C0l7evxS.js",
+      "bytes": 1896,
+      "dynamicEntry": true,
+      "markerInMainChunk": false
+    },
+    {
+      "route": "/demo",
+      "source": "src/pages/demo/index.tsx",
+      "chunk": "assets/demo-C_IJcgXM.js",
+      "bytes": 2010,
+      "dynamicEntry": true,
+      "markerInMainChunk": false
+    },
+    {
+      "route": "/login",
+      "source": "src/pages/login/index.tsx",
+      "chunk": "assets/login-D_AL2fyl.js",
+      "bytes": 9232,
+      "dynamicEntry": true,
+      "markerInMainChunk": false
+    },
+    {
+      "route": "/403",
+      "source": "src/pages/errors/ForbiddenPage.tsx",
+      "chunk": "assets/ForbiddenPage-B00X5Bom.js",
+      "bytes": 1390,
+      "dynamicEntry": true,
+      "markerInMainChunk": false
+    }
+  ],
+  "distinctChunks": 4,
+  "mainChunkClean": true
+}
