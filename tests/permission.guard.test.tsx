@@ -81,4 +81,26 @@ describe("AC2 PermissionGuard", () => {
     await screen.findByTestId("page-403");
     expect(currentLocation(router)).toBe("/403");
   });
+
+  it("ac2_public_page_with_required_codes_is_still_guarded", async () => {
+    registerRoutes({
+      module: "halfpublic",
+      routes: [
+        {
+          path: "/halfpublic",
+          element: <div data-testid="page-halfpublic">half</div>,
+          meta: {
+            titleKey: "route.halfpublic",
+            public: true,
+            permissions: ["halfpublic:read"],
+          },
+        },
+      ],
+    });
+    const { router } = renderShell(["/halfpublic"], { account: "viewer" });
+    await screen.findByTestId("page-403");
+    expect(currentLocation(router)).toBe("/403");
+    expect(screen.getByTestId("page-403")).toHaveTextContent("halfpublic:read");
+    expect(screen.queryByTestId("page-halfpublic")).not.toBeInTheDocument();
+  });
 });
